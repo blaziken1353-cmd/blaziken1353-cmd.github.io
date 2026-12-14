@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sergi · IA, sistemas y seguridad</title>
+<meta name="description" content="Portfolio de Sergi (Barcelona): agentes de IA, automatización, sistemas y ciberseguridad.">
+<style>
+:root{
+  --bg:#f6f5f1;--card:#fff;--text:#1f2328;--muted:#5d6470;--line:#e6e3dc;
+  --accent:#0f766e;--accent2:#e8590c;--soft:#e7f3f1;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#111418;--card:#191d22;--text:#e9e8e4;--muted:#a3a9b2;--line:#2a2f36;--accent:#2dd4bf;--accent2:#ff922b;--soft:#15312d}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+
+/* Barra superior */
+.topbar{display:flex;justify-content:flex-end;padding-top:14px}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;font-size:.78rem}
+.lang button{background:none;border:0;padding:3px 10px;cursor:pointer;color:var(--muted);font:inherit;font-weight:600}
+.lang button.on{background:var(--accent);color:#fff}
+
+/* Cabecera */
+.hero{padding:34px 0 40px;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center}
+.hello{color:var(--accent);font-weight:700;margin:0 0 6px}
+.hero h1{font-size:clamp(2.1rem,5vw,3.1rem);line-height:1.08;margin:0 0 14px;letter-spacing:-.02em}
+.hero h1 span{color:var(--accent)}
+.lead{font-size:1.1rem;color:var(--muted);max-width:610px;margin:0 0 22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--soft);color:var(--accent);border-radius:999px;padding:5px 13px;font-size:.85rem;font-weight:600}
+.avatar{width:170px;height:170px}
+@media (max-width:700px){.hero{grid-template-columns:1fr}.avatar{display:none}}
+
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:22px;padding-top:12px;padding-bottom:12px;overflow-x:auto}
+nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:.92rem;white-space:nowrap}
+nav a:hover{color:var(--accent)}
+
+section{padding:48px 0 10px}
+.sec-title{font-size:1.6rem;margin:0 0 6px;letter-spacing:-.01em}
+.sec-sub{color:var(--muted);margin:0 0 20px}
+
+/* Filtros */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.filters button{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:6px 15px;font:inherit;font-size:.9rem;font-weight:600;cursor:pointer}
+.filters button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* Proyectos */
+.projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+.project{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.project:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,0,0,.08)}
+.art{height:150px;display:flex;align-items:center;justify-content:center}
+.art svg{height:118px;width:auto}
+.body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.kind{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent2)}
+.project h3{margin:4px 0 8px;font-size:1.18rem}
+.project p{margin:0 0 12px;color:var(--muted)}
+.why{font-size:.9rem;border-left:3px solid var(--accent);padding-left:10px;margin:0 0 14px;color:var(--text)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.tag{border:1px solid var(--line);border-radius:6px;padding:1px 8px;font-size:.78rem;color:var(--muted)}
+.badge{align-self:flex-start;background:var(--accent);color:#fff;border-radius:6px;font-size:.72rem;font-weight:700;padding:1px 8px;margin-bottom:6px}
+.g1{background:linear-gradient(135deg,#d3f2ec,#a7e3d8)}
+.g2{background:linear-gradient(135deg,#dbe7ff,#b5ccff)}
+.g3{background:linear-gradient(135deg,#ffe7d1,#ffcfa3)}
+.g4{background:linear-gradient(135deg,#e9e0ff,#cfbdff)}
+.g5{background:linear-gradient(135deg,#fff3c4,#ffe08a)}
+.g6{background:linear-gradient(135deg,#ffdfe6,#ffbccb)}
+.g7{background:linear-gradient(135deg,#d0ebff,#a5d8ff)}
+.g8{background:linear-gradient(135deg,#e3f9db,#b2f2bb)}
+@media (prefers-color-scheme:dark){.art{filter:saturate(.85) brightness(.9)}}
+.note{color:var(--muted);font-size:.88rem;margin-top:18px}
+.pager{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:22px}
+.pager[hidden]{display:none}
+.pager .arrow{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:1.3rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.pager .arrow:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.pager .arrow:disabled{opacity:.35;cursor:default}
+.dots{display:flex;gap:8px}
+.dots button{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer}
+.dots button.on{background:var(--accent);width:24px;border-radius:5px}
+.projects.anim-next .project{animation:inR .35s ease}
+.projects.anim-prev .project{animation:inL .35s ease}
+@keyframes inR{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+@keyframes inL{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:none}}
+
+/* Cómo trabajo */
+.how{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start}
+.ico{flex:none;width:40px;height:40px;border-radius:12px;background:var(--soft);color:var(--accent);display:flex;align-items:center;justify-content:center}
+.ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.step h3{margin:0 0 3px;font-size:1rem}
+.step p{margin:0;color:var(--muted);font-size:.9rem}
+.step small{display:block;margin-top:6px;font-size:.78rem;color:var(--accent2);font-weight:600}
+
+/* CV compacto */
+.cv{display:grid;grid-template-columns:1.3fr 1fr;gap:22px}
+@media (max-width:760px){.cv{grid-template-columns:1fr}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.box h3{margin:0 0 12px;font-size:1.05rem}
+.timeline{list-style:none;margin:0;padding:0}
+.timeline li{position:relative;padding:0 0 14px 20px;border-left:2px solid var(--line);margin-left:5px}
+.timeline li:last-child{padding-bottom:0}
+.timeline li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--accent)}
+.timeline b{display:block}
+.timeline small{color:var(--muted)}
+.timeline p{margin:4px 0 0;font-size:.92rem;color:var(--muted)}
+.box + .box{margin-top:22px}
+.skillrow{margin:0 0 10px}
+.skillrow strong{display:block;font-size:.85rem;margin-bottom:4px}
+footer{padding:50px 0 60px;text-align:center;color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+
+<div class="wrap topbar">
+  <div class="lang" role="group" aria-label="Idioma / Language">
+    <button data-lang="es">ES</button><button data-lang="en">EN</button>
+  </div>
+</div>
+
+<header class="wrap hero">
+  <div>
+    <p class="hello" data-t="hello"></p>
+    <h1 data-t="title"></h1>
+    <p class="lead" data-t="lead"></p>
+    <div class="chips">
+      <span class="chip" data-t="chip1"></span>
+      <span class="chip">Cisco CyberOps Associate</span>
+      <span class="chip">CFGS ASIR</span>
+    </div>
+  </div>
+  <svg class="avatar" viewBox="0 0 170 170" aria-hidden="true">
+    <circle cx="85" cy="85" r="82" fill="#0f766e" opacity=".12"/>
+    <rect x="35" y="48" width="100" height="66" rx="8" fill="#1f2937"/>
+    <rect x="42" y="55" width="86" height="52" rx="4" fill="#0b1220"/>
+    <text x="50" y="74" font-family="monospace" font-size="11" fill="#2dd4bf">$ whoami</text>
+    <text x="50" y="90" font-family="monospace" font-size="11" fill="#e9e8e4">sergi</text>
+    <rect x="50" y="96" width="7" height="3" fill="#2dd4bf"/>
+    <rect x="70" y="114" width="30" height="10" fill="#374151"/>
+    <rect x="52" y="124" width="66" height="6" rx="3" fill="#4b5563"/>
+    <circle cx="130" cy="42" r="16" fill="#e8590c"/>
+    <path d="M123 42 l5 5 l9 -10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </svg>
+</header>
+
+<nav><div class="wrap">
+  <a href="#proyectos" data-t="navProjects"></a>
+  <a href="#como-trabajo" data-t="navHow"></a>
+  <a href="#sobre-mi" data-t="navAbout"></a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="proyectos">
+  <h2 class="sec-title" data-t="projTitle"></h2>
+  <p class="sec-sub" data-t="projSub"></p>
+  <div class="filters" id="filters"></div>
+  <div class="projects" id="projects"></div>
+  <div class="pager" id="pager" hidden>
+    <button class="arrow" data-p="-1" aria-label="Anterior">‹</button>
+    <div class="dots" id="dots"></div>
+    <button class="arrow" data-p="1" aria-label="Siguiente">›</button>
+  </div>
+  <p class="note" data-t="projNote"></p>
+</section>
+
+<section id="como-trabajo">
+  <h2 class="sec-title" data-t="howTitle"></h2>
+  <p class="sec-sub" data-t="howSub"></p>
+  <div class="how">
+    <div class="step"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M9 13v1M15 13v1"/><path d="M2 14h2M20 14h2"/></svg></span><div><h3 data-t="sk1t"></h3><p data-t="sk1p"></p><small data-t="sk1u"></small></div></div>
+    <div class="step"><span class="ico"><svg viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 5l-2 14"/></svg></span><div><h3 data-t="sk2t"></h3><p data-t="sk2p"></p><small data-t="sk2u"></small></div></div>
+    <div class="step"><span class="ico"><svg viewBox="0 0 24 24"><path d="M9 7H6a3 3 0 0 0 0 6h3M15 7h3a3 3 0 0 1 0 6h-3M8 10h8"/><path d="M12 15v5"/></svg></span><div><h3 data-t="sk3t"></h3><p data-t="sk3p"></p><small data-t="sk3u"></small></div></div>
+    <div class="step"><span class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><circle cx="11.5" cy="13.5" r="2.5"/><path d="M13.5 15.5L16 18"/></svg></span><div><h3 data-t="sk4t"></h3><p data-t="sk4p"></p><small data-t="sk4u"></small></div></div>
+    <div class="step"><span class="ico"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span><div><h3 data-t="sk5t"></h3><p data-t="sk5p"></p><small data-t="sk5u"></small></div></div>
+    <div class="step"><span class="ico"><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-8 6 6 0 0 1 11.5 1.5A3.5 3.5 0 0 1 17.5 18z"/></svg></span><div><h3 data-t="sk6t"></h3><p data-t="sk6p"></p><small data-t="sk6u"></small></div></div>
+  </div>
+</section>
+
+<section id="sobre-mi">
+  <h2 class="sec-title" data-t="aboutTitle"></h2>
+  <p class="sec-sub" data-t="aboutSub"></p>
+  <div class="cv">
+    <div class="box">
+      <h3 data-t="expTitle"></h3>
+      <ul class="timeline">
+        <li><b data-t="job1"></b><small data-t="job1d"></small><p data-t="job1p"></p></li>
+        <li><b>Technical Manager · Rational Ibérica</b><small data-t="job2d"></small></li>
+        <li><b data-t="job3"></b><small data-t="job3d"></small></li>
+        <li><b data-t="job4"></b><small data-t="job4d"></small></li>
+      </ul>
+    </div>
+    <div>
+      <div class="box">
+        <h3 data-t="eduTitle"></h3>
+        <ul class="timeline">
+          <li><b>Cisco CyberOps Associate</b><small>2026</small></li>
+          <li><b data-t="edu2"></b><small>Institut Escola del Treball</small></li>
+          <li><b>Java · Kotlin</b><small>Hyperskill · 2023</small></li>
+          <li><b data-t="edu4"></b><small data-t="edu4d"></small></li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3 data-t="skillsTitle"></h3>
+        <div class="skillrow"><strong data-t="skAI"></strong><div class="tags"><span class="tag">LLM</span><span class="tag" data-t="tagAgents"></span><span class="tag">RAG</span><span class="tag">MCP</span><span class="tag">Prompt engineering</span><span class="tag">Copilot Studio</span><span class="tag">Ollama</span><span class="tag">OpenRouter</span><span class="tag">Claude Code</span></div></div>
+        <div class="skillrow"><strong data-t="skSys"></strong><div class="tags"><span class="tag">Active Directory</span><span class="tag">Microsoft 365</span><span class="tag">Power Automate</span><span class="tag">Linux</span><span class="tag">AWS</span></div></div>
+        <div class="skillrow"><strong data-t="skSec"></strong><div class="tags"><span class="tag">FortiGate</span><span class="tag">Sophos</span><span class="tag">SIEM</span><span class="tag">Wireshark</span><span class="tag">Ghidra</span></div></div>
+        <div class="skillrow"><strong data-t="skCode"></strong><div class="tags"><span class="tag">Python</span><span class="tag">PowerShell</span><span class="tag">Bash</span><span class="tag">Kotlin</span><span class="tag">Flutter</span><span class="tag">Git</span></div></div>
+        <div class="skillrow" style="margin:0"><strong data-t="skLang"></strong><div class="tags"><span class="tag" data-t="lang1"></span><span class="tag" data-t="lang2"></span><span class="tag" data-t="lang3"></span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>Sergi · Barcelona</footer>
+
+<script>
+/* ===== Textos de la página (ES / EN) ===== */
+const T = {
+es:{
+  hello:"Hola, soy Sergi 👋",
+  title:'Proyectos de <span>trabajo y de aprendizaje</span>',
+  lead:"Trabajo en sistemas y seguridad en una empresa industrial. He desarrollado agentes de IA, aplicaciones y laboratorios, algunos para la empresa y otros para aprender. Aquí te cuento qué hace cada uno y qué he aprendido con él.",
+  chip1:"Agentes de IA",
+  navProjects:"Proyectos", navHow:"Con lo que he trabajado", navAbout:"Sobre mí",
+  projTitle:"Proyectos",
+  projSub:"Qué hace cada proyecto y qué me ha aportado. Puedes filtrarlos por área:",
+  projNote:"El código de los proyectos está en repositorios privados.",
+  howTitle:"Con lo que he trabajado",
+  howSub:"Las tecnologías que he utilizado y en qué proyectos.",
+  sk1t:"Agentes de IA", sk1p:"En la empresa he desarrollado agentes con Copilot Studio y, en proyectos personales, he configurado agentes locales con Ollama, conectados a otras aplicaciones mediante MCP.", sk1u:"Agentes del trabajo · Primer agente",
+  sk2t:"Programar con IA", sk2p:"He desarrollado aplicaciones completas con Claude Code, planificando, revisando y probando cada cambio.", sk2u:"BananaTree · Ni Hao · Recrear apps",
+  sk3t:"APIs de modelos", sk3p:"He integrado Claude, DeepSeek y OpenRouter en mis programas y he controlado el coste de cada petición.", sk3u:"LeyFácil · Router · Recrear apps",
+  sk4t:"IA con datos propios (RAG)", sk4p:"He preparado un sistema para que la IA responda sobre documentos propios sin que salgan del ordenador.", sk4u:"Asistente RAG",
+  sk5t:"Apps móviles", sk5p:"He creado apps Android con Flutter y Kotlin, con Firebase y publicación automática de versiones.", sk5u:"BananaTree · Ni Hao · SubeBaja",
+  sk6t:"Webs y cloud", sk6p:"He publicado webs, funciones en la nube y servidores en AWS.", sk6u:"Checkeala · LeyFácil · Servidor AWS",
+  aboutTitle:"Sobre mí", aboutSub:"El CV resumido.",
+  expTitle:"Experiencia",
+  job1:"Técnico de TI · ADELTE", job1d:"dic. 2024 – actualidad",
+  job1p:"He administrado Active Directory, servidores, Microsoft 365, FortiGate y Sophos, y he desarrollado agentes en Copilot Studio y automatizaciones con Power Automate.",
+  job2d:"sep. 2023 – dic. 2024",
+  job3:"Soporte Técnico · Frotcom", job3d:"ago. 2020 – feb. 2022",
+  job4:"Operador telefónico · Sitel Ibérica", job4d:"jul. 2018 – abr. 2019",
+  eduTitle:"Formación", edu2:"CFGS ASIR", edu4:"En curso: eJPT", edu4d:"Certificación de pentesting",
+  skillsTitle:"Herramientas", skAI:"IA", tagAgents:"Agentes", skSys:"Sistemas y automatización", skSec:"Seguridad", skCode:"Código", skLang:"Idiomas",
+  lang1:"Catalán", lang2:"Castellano", lang3:"Inglés B2–C1",
+  fAll:"Todo", fAI:"IA", fSys:"Sistemas", fSec:"Seguridad", fApps:"Apps",
+  inProd:"En uso real"
+},
+en:{
+  hello:"Hi, I'm Sergi 👋",
+  title:'Work and <span>learning projects</span>',
+  lead:"I work in systems and security at an industrial company. I've built AI agents, applications and labs, some for the company and others to learn. Here I explain what each one does and what I've learned from it.",
+  chip1:"AI agents",
+  navProjects:"Projects", navHow:"What I've worked with", navAbout:"About me",
+  projTitle:"Projects",
+  projSub:"What each project does and what it has given me. You can filter them by area:",
+  projNote:"The code for these projects is kept in private repositories.",
+  howTitle:"What I've worked with",
+  howSub:"The technologies I've used, and in which projects.",
+  sk1t:"AI agents", sk1p:"At work I've built agents with Copilot Studio, and in personal projects I've configured local agents with Ollama, connected to other applications through MCP.", sk1u:"Work agents · First agent",
+  sk2t:"Coding with AI", sk2p:"I've built complete applications with Claude Code, planning, reviewing and testing every change.", sk2u:"BananaTree · Ni Hao · App rebuilding",
+  sk3t:"Model APIs", sk3p:"I've integrated Claude, DeepSeek and OpenRouter into my programs and tracked the cost of every request.", sk3u:"LeyFácil · Router · App rebuilding",
+  sk4t:"AI on your own data (RAG)", sk4p:"I've set up a system so AI can answer questions about my own documents without them leaving the computer.", sk4u:"RAG assistant",
+  sk5t:"Mobile apps", sk5p:"I've built Android apps with Flutter and Kotlin, using Firebase and automatic release publishing.", sk5u:"BananaTree · Ni Hao · SubeBaja",
+  sk6t:"Web and cloud", sk6p:"I've published websites, cloud functions and servers on AWS.", sk6u:"Checkeala · LeyFácil · AWS server",
+  aboutTitle:"About me", aboutSub:"The CV in short.",
+  expTitle:"Experience",
+  job1:"IT Technician · ADELTE", job1d:"Dec 2024 – present",
+  job1p:"I've administered Active Directory, servers, Microsoft 365, FortiGate and Sophos, and built Copilot Studio agents and Power Automate workflows.",
+  job2d:"Sep 2023 – Dec 2024",
+  job3:"Technical Support · Frotcom", job3d:"Aug 2020 – Feb 2022",
+  job4:"Call center agent · Sitel Ibérica", job4d:"Jul 2018 – Apr 2019",
+  eduTitle:"Education", edu2:"Higher VET in Networked IT Systems Administration (ASIR)", edu4:"In progress: eJPT", edu4d:"Penetration testing certification",
+  skillsTitle:"Tools", skAI:"AI", tagAgents:"Agents", skSys:"Systems & automation", skSec:"Security", skCode:"Code", skLang:"Languages",
+  lang1:"Catalan", lang2:"Spanish", lang3:"English B2–C1",
+  fAll:"All", fAI:"AI", fSys:"Systems", fSec:"Security", fApps:"Apps",
+  inProd:"In real use"
+}};
+
+/* ===== Proyectos =====
+   Para añadir uno: copia un bloque, cambia los textos y elige sus áreas
+   (ia, sistemas, seguridad, apps). El orden de la lista es el orden en la web. */
+const SVG = {
+agents:`<svg viewBox="0 0 200 120"><rect x="8" y="14" width="96" height="40" rx="14" fill="#fff"/><rect x="20" y="27" width="56" height="5" rx="2.5" fill="#a5d8ff"/><rect x="20" y="37" width="40" height="5" rx="2.5" fill="#d0ebff"/><rect x="96" y="62" width="96" height="44" rx="14" fill="#1c7ed6"/><rect x="108" y="75" width="64" height="5" rx="2.5" fill="#fff"/><rect x="108" y="86" width="48" height="5" rx="2.5" fill="#d0ebff"/><circle cx="40" cy="88" r="22" fill="#fff"/><rect x="27" y="78" width="26" height="20" rx="6" fill="#1c7ed6"/><circle cx="35" cy="88" r="3" fill="#fff"/><circle cx="45" cy="88" r="3" fill="#fff"/><path d="M40 78 v-6" stroke="#1c7ed6" stroke-width="3"/><circle cx="40" cy="70" r="3" fill="#e8590c"/><rect x="150" y="12" width="40" height="30" rx="5" fill="#e8590c"/><path d="M158 27 l6 6 l12 -12" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
+rea:`<svg viewBox="0 0 200 120"><rect x="8" y="30" width="48" height="60" rx="6" fill="#1f2937"/><text x="32" y="64" text-anchor="middle" font-family="monospace" font-size="11" fill="#8ce99a">.apk</text><path d="M60 60 h22" stroke="#fff" stroke-width="3"/><circle cx="100" cy="60" r="22" fill="#fff"/><rect x="88" y="50" width="24" height="20" rx="6" fill="#2f9e44"/><circle cx="95" cy="60" r="3" fill="#fff"/><circle cx="105" cy="60" r="3" fill="#fff"/><path d="M122 60 h22" stroke="#fff" stroke-width="3"/><rect x="146" y="26" width="48" height="68" rx="6" fill="#fff"/><rect x="154" y="36" width="20" height="4" rx="2" fill="#2f9e44"/><rect x="160" y="46" width="26" height="4" rx="2" fill="#b2f2bb"/><rect x="160" y="56" width="20" height="4" rx="2" fill="#b2f2bb"/><rect x="154" y="66" width="28" height="4" rx="2" fill="#2f9e44"/><rect x="160" y="76" width="22" height="4" rx="2" fill="#b2f2bb"/></svg>`,
+router:`<svg viewBox="0 0 200 120"><rect x="10" y="46" width="44" height="28" rx="8" fill="#fff"/><text x="32" y="65" text-anchor="middle" font-family="system-ui" font-weight="700" font-size="13" fill="#e8590c">?</text><path d="M54 60 C80 60 80 22 108 22 M54 60 H108 M54 60 C80 60 80 98 108 98" stroke="#fff" stroke-width="3" fill="none"/><rect x="108" y="10" width="80" height="24" rx="12" fill="#2f9e44"/><text x="148" y="26" text-anchor="middle" font-family="system-ui" font-size="11" font-weight="700" fill="#fff">$0</text><rect x="108" y="48" width="80" height="24" rx="12" fill="#f08c00"/><text x="148" y="64" text-anchor="middle" font-family="system-ui" font-size="11" font-weight="700" fill="#fff">$</text><rect x="108" y="86" width="80" height="24" rx="12" fill="#c2255c"/><text x="148" y="102" text-anchor="middle" font-family="system-ui" font-size="11" font-weight="700" fill="#fff">$$$</text></svg>`,
+rag:`<svg viewBox="0 0 200 120"><rect x="16" y="18" width="50" height="64" rx="5" fill="#fff"/><rect x="24" y="28" width="34" height="4" rx="2" fill="#fab005"/><rect x="24" y="38" width="30" height="4" rx="2" fill="#ffe8a1"/><rect x="24" y="48" width="34" height="4" rx="2" fill="#ffe8a1"/><rect x="24" y="58" width="22" height="4" rx="2" fill="#ffe8a1"/><path d="M76 56 h22 l-6 -5 m6 5 l-6 5" stroke="#fff" stroke-width="3" fill="none"/><rect x="108" y="22" width="80" height="28" rx="12" fill="#fff"/><text x="148" y="40" text-anchor="middle" font-family="system-ui" font-size="14" font-weight="700" fill="#e67700">?</text><rect x="108" y="60" width="80" height="36" rx="12" fill="#e67700"/><rect x="118" y="70" width="58" height="4" rx="2" fill="#fff"/><rect x="118" y="80" width="44" height="4" rx="2" fill="#fff"/><rect x="22" y="92" width="44" height="18" rx="9" fill="#7a5a00"/><text x="44" y="105" text-anchor="middle" font-family="system-ui" font-size="10" font-weight="700" fill="#fff">local</text></svg>`,
+m365:`<svg viewBox="0 0 200 120"><rect x="80" y="8" width="40" height="30" rx="6" fill="#fff"/><rect x="88" y="16" width="10" height="10" fill="#f25022"/><rect x="100" y="16" width="10" height="10" fill="#7fba00"/><rect x="88" y="28" width="10" height="6" fill="#00a4ef"/><rect x="100" y="28" width="10" height="6" fill="#ffb900"/><path d="M100 38 V56 M40 56 H160 M40 56 V70 M100 56 V70 M160 56 V70" stroke="#fff" stroke-width="3" fill="none"/><circle cx="40" cy="84" r="14" fill="#5f3dc4"/><circle cx="40" cy="80" r="5" fill="#fff"/><path d="M31 93 a9 7 0 0 1 18 0" fill="#fff"/><circle cx="100" cy="84" r="14" fill="#5f3dc4"/><circle cx="100" cy="80" r="5" fill="#fff"/><path d="M91 93 a9 7 0 0 1 18 0" fill="#fff"/><rect x="146" y="72" width="28" height="26" rx="4" fill="#5f3dc4"/><rect x="151" y="78" width="18" height="3" fill="#fff"/><rect x="151" y="85" width="18" height="3" fill="#fff"/><rect x="128" y="100" width="22" height="16" rx="3" fill="#e8590c"/><path d="M133 100 v-4 a6 6 0 0 1 12 0 v4" stroke="#e8590c" stroke-width="3" fill="none"/></svg>`,
+check:`<svg viewBox="0 0 200 120"><rect x="10" y="10" width="140" height="100" rx="8" fill="#fff"/><rect x="10" y="10" width="140" height="18" rx="8" fill="#0f766e"/><circle cx="22" cy="19" r="3" fill="#fff"/><circle cx="32" cy="19" r="3" fill="#fff"/><rect x="22" y="40" width="70" height="8" rx="4" fill="#cfe9e4"/><rect x="22" y="56" width="100" height="8" rx="4" fill="#e6efed"/><rect x="22" y="72" width="85" height="8" rx="4" fill="#e6efed"/><rect x="22" y="88" width="60" height="8" rx="4" fill="#e6efed"/><circle cx="160" cy="72" r="32" fill="#0f766e"/><text x="160" y="84" text-anchor="middle" font-family="system-ui" font-weight="800" font-size="34" fill="#fff">B</text><path d="M140 26 l20 -8 l20 8 v14 c0 12 -9 20 -20 24 c-11 -4 -20 -12 -20 -24z" fill="#e8590c"/><path d="M152 38 l6 6 l10 -11" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
+server:`<svg viewBox="0 0 200 120"><path d="M55 70 a26 26 0 0 1 48 -18 a20 20 0 0 1 36 10 a18 18 0 0 1 -2 36 h-78 a22 22 0 0 1 -4 -28z" fill="#fff"/><rect x="72" y="58" width="56" height="13" rx="3" fill="#3b5bdb"/><rect x="72" y="74" width="56" height="13" rx="3" fill="#3b5bdb"/><circle cx="80" cy="64.5" r="2.5" fill="#8ce99a"/><circle cx="80" cy="80.5" r="2.5" fill="#8ce99a"/><rect x="88" y="63" width="30" height="3" rx="1.5" fill="#bac8ff"/><rect x="88" y="79" width="30" height="3" rx="1.5" fill="#bac8ff"/><rect x="150" y="24" width="30" height="24" rx="4" fill="#e8590c"/><path d="M155 24 v-6 a10 10 0 0 1 20 0 v6" stroke="#e8590c" stroke-width="4" fill="none"/><circle cx="165" cy="35" r="3" fill="#fff"/><path d="M20 98 h30" stroke="#3b5bdb" stroke-width="3" stroke-dasharray="4 4"/><rect x="6" y="88" width="14" height="22" rx="3" fill="#1f2937"/></svg>`,
+coach:`<svg viewBox="0 0 200 120"><rect x="10" y="16" width="110" height="34" rx="14" fill="#fff"/><text x="22" y="38" font-family="system-ui" font-size="11" fill="#5d6470">30 min 🏃</text><rect x="80" y="62" width="110" height="34" rx="14" fill="#2f9e44"/><text x="92" y="84" font-family="system-ui" font-size="11" fill="#fff">✓ OK</text><circle cx="40" cy="88" r="18" fill="#fff"/><rect x="29" y="80" width="22" height="16" rx="5" fill="#2f9e44"/><circle cx="36" cy="88" r="2.5" fill="#fff"/><circle cx="44" cy="88" r="2.5" fill="#fff"/><rect x="150" y="14" width="34" height="8" rx="4" fill="#1f2937"/><rect x="146" y="8" width="8" height="20" rx="3" fill="#1f2937"/><rect x="180" y="8" width="8" height="20" rx="3" fill="#1f2937"/></svg>`,
+law:`<svg viewBox="0 0 200 120"><rect x="20" y="10" width="76" height="100" rx="6" fill="#fff"/><text x="58" y="44" text-anchor="middle" font-family="Georgia,serif" font-size="30" font-weight="700" fill="#5f3dc4">§</text><rect x="32" y="58" width="52" height="4" rx="2" fill="#d0bfff"/><rect x="32" y="68" width="46" height="4" rx="2" fill="#d0bfff"/><rect x="32" y="78" width="52" height="4" rx="2" fill="#d0bfff"/><rect x="32" y="88" width="34" height="4" rx="2" fill="#d0bfff"/><path d="M102 60 h20" stroke="#fff" stroke-width="3"/><path d="M134 40 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4z" fill="#e8590c"/><rect x="124" y="74" width="64" height="30" rx="12" fill="#5f3dc4"/><rect x="134" y="84" width="44" height="4" rx="2" fill="#fff"/><rect x="134" y="93" width="30" height="4" rx="2" fill="#fff"/></svg>`,
+nihao:`<svg viewBox="0 0 200 120"><rect x="70" y="6" width="60" height="108" rx="12" fill="#1f2937"/><rect x="75" y="14" width="50" height="92" rx="6" fill="#fff"/><text x="100" y="44" text-anchor="middle" font-family="system-ui" font-size="22" font-weight="800" fill="#c92a2a">¥</text><rect x="82" y="56" width="36" height="12" rx="4" fill="#ffe3e3"/><rect x="82" y="72" width="36" height="12" rx="4" fill="#ffe3e3"/><rect x="82" y="88" width="24" height="10" rx="4" fill="#ffc9c9"/><circle cx="34" cy="40" r="16" fill="#fab005"/><text x="34" y="46" text-anchor="middle" font-family="system-ui" font-size="16" font-weight="700" fill="#fff">€</text><path d="M152 30 l24 0 l-6 -6 m6 6 l-6 6" stroke="#fff" stroke-width="3" fill="none"/><rect x="146" y="64" width="40" height="40" rx="8" fill="#fff"/><text x="166" y="91" text-anchor="middle" font-family="system-ui" font-size="18" fill="#c92a2a">你好</text></svg>`,
+hike:`<svg viewBox="0 0 200 120"><path d="M10 110 L70 30 L100 70 L130 40 L190 110z" fill="#2f9e44"/><path d="M70 30 L58 46 L70 42 L80 48z" fill="#fff"/><path d="M130 40 L120 54 L130 50 L140 56z" fill="#fff"/><path d="M40 104 C60 90 70 96 88 82 S120 70 132 60" stroke="#e8590c" stroke-width="3" stroke-dasharray="5 4" fill="none"/><circle cx="132" cy="58" r="5" fill="#e8590c"/><circle cx="168" cy="24" r="12" fill="#fab005"/></svg>`,
+game:`<svg viewBox="0 0 200 120"><rect x="30" y="10" width="140" height="84" rx="8" fill="#1f2937"/><rect x="38" y="18" width="124" height="68" rx="4" fill="#0b1220"/><rect x="46" y="26" width="70" height="16" rx="3" fill="#1c7ed6"/><text x="52" y="38" font-family="monospace" font-size="9" fill="#fff">TICKET #042</text><rect x="46" y="48" width="100" height="5" rx="2.5" fill="#495057"/><rect x="46" y="58" width="80" height="5" rx="2.5" fill="#495057"/><rect x="46" y="70" width="34" height="10" rx="3" fill="#2f9e44"/><rect x="86" y="70" width="34" height="10" rx="3" fill="#e03131"/><rect x="88" y="94" width="24" height="10" fill="#374151"/><rect x="70" y="104" width="60" height="6" rx="3" fill="#4b5563"/><path d="M150 30 l4 0 l0 -4 l4 0 l0 4 l4 0 l0 4 l-4 0 l0 4 l-4 0 l0 -4 l-4 0z" fill="#fab005"/></svg>`,
+banana:`<svg viewBox="0 0 200 120"><rect x="70" y="6" width="60" height="108" rx="12" fill="#1f2937"/><rect x="75" y="14" width="50" height="92" rx="6" fill="#fff"/><rect x="81" y="72" width="8" height="26" rx="2" fill="#c2255c"/><rect x="93" y="58" width="8" height="40" rx="2" fill="#c2255c"/><rect x="105" y="44" width="8" height="54" rx="2" fill="#c2255c"/><path d="M84 32 h32" stroke="#1f2937" stroke-width="4" stroke-linecap="round"/><circle cx="30" cy="30" r="8" fill="#fab005"/><circle cx="46" cy="60" r="7" fill="#2f9e44"/><circle cx="24" cy="88" r="9" fill="#3b5bdb"/><circle cx="166" cy="28" r="7" fill="#e8590c"/><circle cx="178" cy="62" r="9" fill="#7048e8"/><circle cx="160" cy="94" r="8" fill="#2f9e44"/></svg>`
+};
+
+const PROJECTS = [
+{ art:"agents", bg:"g7", areas:["ia","sistemas"], prod:true,
+  tags:["Copilot Studio","MCP","Power Automate","Microsoft 365"],
+  es:{kind:"IA en la empresa", title:"Agentes de IA para el equipo de IT",
+      what:"He desarrollado agentes que leen y responden tickets de soporte y que buscan en los procedimientos internos de informática. Los he conectado a otras aplicaciones mediante MCP.",
+      why:"He aprendido a llevar la IA a un entorno real, con permisos, datos de la empresa y usuarios que dependen de ella."},
+  en:{kind:"AI at work", title:"AI agents for the IT team",
+      what:"I've built agents that read and answer support tickets and search our internal IT procedures, connected to other applications through MCP.",
+      why:"I've learned what it takes to bring AI into a real environment, with permissions, company data and users who rely on it."}},
+{ art:"rea", bg:"g8", areas:["ia","seguridad"],
+  tags:["AI agents","JADX","Ghidra","DeepSeek"],
+  es:{kind:"IA · Ingeniería inversa · En curso", title:"Recrear apps a partir de su archivo",
+      what:"He preparado un servidor en el que, a partir de una app compilada (por ejemplo, un .apk), varios agentes de IA reconstruyen su código con ayuda de herramientas de ingeniería inversa.",
+      why:"He aprendido a coordinar agentes en tareas largas y a analizar cómo está construida una aplicación por dentro."},
+  en:{kind:"AI · Reverse engineering · In progress", title:"Rebuilding apps from their binary",
+      what:"I've set up a server where, starting from a compiled app (e.g. an .apk), several AI agents rebuild its source code with the help of reverse-engineering tools.",
+      why:"I've learned to coordinate agents on long-running tasks and to analyse how an application is built on the inside."}},
+{ art:"router", bg:"g3", areas:["ia"],
+  tags:["Python","OpenRouter","pytest","Render"],
+  es:{kind:"IA · Costes", title:"Router de modelos de IA",
+      what:"He desarrollado un programa que envía cada pregunta al modelo de IA más barato capaz de responderla y, si falla, prueba con el siguiente. Registra el coste de cada petición.",
+      why:"He trabajado el diseño de APIs, el control de costes y la gestión de errores, con 28 pruebas automáticas."},
+  en:{kind:"AI · Costs", title:"AI model router",
+      what:"I've built a program that sends each request to the cheapest AI model able to answer it and, if it fails, tries the next one. It logs the cost of every request.",
+      why:"I've worked on API design, cost control and error handling, backed by 28 automated tests."}},
+{ art:"rag", bg:"g5", areas:["ia"],
+  tags:["Ollama","RAG","ChromaDB","LlamaIndex","Chainlit"],
+  es:{kind:"IA local", title:"Asistente con mis documentos (RAG)",
+      what:"He creado un chat que responde preguntas sobre documentos propios buscando antes los fragmentos relevantes. Funciona por completo en local, sin enviar datos a internet.",
+      why:"He entendido cómo funciona un RAG por dentro: dividir, indexar, buscar y responder con contexto."},
+  en:{kind:"Local AI", title:"Assistant over my own documents (RAG)",
+      what:"I've built a chat that answers questions about my own documents by first retrieving the relevant passages. It runs fully locally, without sending data to the internet.",
+      why:"I've understood how RAG works inside: chunking, indexing, retrieving and answering with context."}},
+{ art:"coach", bg:"g8", areas:["ia"],
+  tags:["Python","Ollama","Chainlit"],
+  es:{kind:"IA local · Agentes", title:"Mi primer agente: entrenos y comidas",
+      what:"Fue mi primer agente. Al escribirle «hoy he corrido 30 minutos» o «¿qué cené ayer?», decide qué herramienta usar: registrar un entreno, una comida o buscar en el historial. No inventa datos.",
+      why:"Me sirvió para entender las piezas de un agente: modelo, herramientas y bucle de decisión."},
+  en:{kind:"Local AI · Agents", title:"My first agent: workouts and meals",
+      what:"My first agent. When told «I ran for 30 minutes today» or asked «what did I have for dinner yesterday?», it decides which tool to use: log a workout, log a meal or search the history. It doesn't make data up.",
+      why:"It helped me understand the parts of an agent: model, tools and decision loop."}},
+{ art:"law", bg:"g4", areas:["ia"],
+  tags:["Claude API","React","BOE"],
+  es:{kind:"IA · Prototipo", title:"LeyFácil",
+      what:"He desarrollado un prototipo que recoge leyes del Boletín Oficial del Estado y las resume en lenguaje sencillo con un modelo de IA.",
+      why:"He aprendido a integrar una API de IA en un producto y los límites de una web sin servidor (CORS)."},
+  en:{kind:"AI · Prototype", title:"LeyFácil",
+      what:"I've built a prototype that collects laws from Spain's Official State Gazette (BOE) and summarises them in plain language with an AI model.",
+      why:"I've learned to integrate an AI API into a product, and the limits of a serverless web app (CORS)."}},
+{ art:"m365", bg:"g4", areas:["ia","sistemas"],
+  tags:["Microsoft 365","Active Directory","Copilot","SharePoint"],
+  es:{kind:"Microsoft 365 · En curso", title:"Laboratorio de empresa con Copilot",
+      what:"He diseñado una empresa ficticia (usuarios, Active Directory, SharePoint y un servidor de archivos) para comprobar que un agente de IA responde solo con lo que cada usuario tiene permiso para ver.",
+      why:"Me está sirviendo para trabajar identidades, permisos y agentes de Copilot en un entorno similar al real."},
+  en:{kind:"Microsoft 365 · In progress", title:"Company lab with Copilot",
+      what:"I've designed a fictional company (users, Active Directory, SharePoint and a file server) to verify that an AI agent only answers with what each user is allowed to see.",
+      why:"It's helping me work on identities, permissions and Copilot agents in a realistic environment."}},
+{ art:"check", bg:"g1", areas:["seguridad"],
+  tags:["Python","Cloud Functions","Tests"],
+  es:{kind:"Ciberseguridad", title:"Checkeala, «la ITV de tu web»",
+      what:"He desarrollado una herramienta que analiza desde fuera la seguridad de la web y el correo de una pyme y le asigna una nota de la A a la F, explicada sin tecnicismos.",
+      why:"He aprendido a auditar una web y un dominio de correo desde fuera y a explicar los riesgos a personas no técnicas."},
+  en:{kind:"Cybersecurity", title:"Checkeala, a check-up for your website",
+      what:"I've built a tool that assesses a small business's website and email security from the outside and gives it an A-to-F grade, explained without jargon.",
+      why:"I've learned to audit a website and mail domain from the outside and to explain risk to non-technical people."}},
+{ art:"server", bg:"g2", areas:["sistemas","seguridad"],
+  tags:["AWS EC2","Linux","Bash","Tailscale"],
+  es:{kind:"Cloud · Linux", title:"Servidor de pruebas en AWS",
+      what:"He configurado un servidor en la nube sin puertos abiertos a internet, con acceso solo por VPN, apagado automático cuando no se usa y montaje reproducible mediante un script.",
+      why:"He trabajado el bastionado, el acceso seguro, el control de costes y la infraestructura reproducible."},
+  en:{kind:"Cloud · Linux", title:"Test server on AWS",
+      what:"I've configured a cloud server with no ports open to the internet, VPN-only access, automatic shutdown when idle and a reproducible setup script.",
+      why:"I've worked on hardening, secure access, cost control and reproducible infrastructure."}},
+{ art:"banana", bg:"g6", areas:["apps"],
+  tags:["Flutter","Firebase","Claude Code"],
+  es:{kind:"App Android", title:"BananaTree",
+      what:"He desarrollado un diario de escalada: se registra cada bloque o vía, se ve el progreso en gráficas y se comparte con la gente del rocódromo.",
+      why:"He llevado una app de principio a fin con desarrollo asistido por IA: diseño, base de datos en la nube y parte social."},
+  en:{kind:"Android app", title:"BananaTree",
+      what:"I've built a climbing log: each boulder or route is recorded, progress is shown in charts and shared with people at the gym.",
+      why:"I've taken an app from start to finish with AI-assisted development: design, cloud database and social features."}},
+{ art:"nihao", bg:"g3", areas:["apps"],
+  tags:["Kotlin","Android","GitHub Actions"],
+  es:{kind:"App Android", title:"Ni Hao, app de viaje",
+      what:"He creado una app para un viaje a China que reúne tiempo, conversor de divisas, gastos compartidos, frases con voz, plan del viaje y widgets.",
+      why:"He configurado integración continua: cada versión se compila, se prueba y se publica automáticamente."},
+  en:{kind:"Android app", title:"Ni Hao, travel app",
+      what:"I've built an app for a trip to China that brings together weather, a currency converter, shared expenses, spoken phrases, the trip plan and widgets.",
+      why:"I've set up continuous integration: every version is built, tested and published automatically."}},
+{ art:"hike", bg:"g8", areas:["apps"],
+  tags:["Flutter","Dart"],
+  es:{kind:"App Android", title:"SubeBaja",
+      what:"He desarrollado una app para registrar las excursiones y rutas de montaña realizadas.",
+      why:"He trabajado con Flutter y la he usado como primera prueba para recrear apps con agentes."},
+  en:{kind:"Android app", title:"SubeBaja",
+      what:"I've built an app to log completed hikes and mountain routes.",
+      why:"I've worked with Flutter and used it as the first test case for rebuilding apps with agents."}},
+{ art:"game", bg:"g7", areas:["apps"],
+  tags:["Godot","GDScript"],
+  es:{kind:"Videojuego · Prototipo", title:"Juego de soporte informático",
+      what:"He diseñado un juego narrativo en el que se gestiona el soporte IT de una empresa: tickets, incidencias y consecuencias de cada decisión. Tiene versión para PC y para navegador.",
+      why:"He trabajado el diseño de juego, la narrativa y la exportación a varias plataformas."},
+  en:{kind:"Game · Prototype", title:"IT support game",
+      what:"I've designed a narrative game about running a company's IT support: tickets, incidents and the consequences of each decision. It has PC and browser versions.",
+      why:"I've worked on game design, narrative and multi-platform export."}}
+];
+
+const FILTERS = [["all","fAll"],["ia","fAI"],["sistemas","fSys"],["seguridad","fSec"],["apps","fApps"]];
+
+let lang = "es", filter = "all", page = 0, perPage = 6, anim = "";
+try{ lang = new URLSearchParams(location.search).get("lang") || localStorage.getItem("lang") || (navigator.language||"es").slice(0,2); }catch(e){}
+if(!T[lang]) lang = "es";
+const h = location.hash.slice(1);
+if(FILTERS.some(f=>f[0]===h)) filter = h;
+
+function render(){
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach(el=>{ el.innerHTML = t[el.dataset.t]; });
+  document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on", b.dataset.lang===lang));
+  document.getElementById("filters").innerHTML = FILTERS.map(([k,l])=>
+    `<button data-f="${k}" class="${k===filter?"on":""}">${t[l]}</button>`).join("");
+  /* Paginación: 2 filas por página, según las columnas que quepan en pantalla */
+  const grid = document.getElementById("projects");
+  const cols = getComputedStyle(grid).gridTemplateColumns.split(" ").length || 1;
+  perPage = cols * 2;
+  const list = PROJECTS.filter(p=>filter==="all"||p.areas.includes(filter));
+  const pages = Math.max(1, Math.ceil(list.length / perPage));
+  if(page >= pages) page = pages - 1;
+  const pager = document.getElementById("pager");
+  pager.hidden = pages <= 1;
+  pager.querySelector('[data-p="-1"]').disabled = page === 0;
+  pager.querySelector('[data-p="1"]').disabled = page === pages - 1;
+  document.getElementById("dots").innerHTML = Array.from({length:pages},(_,i)=>
+    `<button data-pg="${i}" class="${i===page?"on":""}" aria-label="${i+1}"></button>`).join("");
+  grid.className = "projects" + (anim ? " anim-" + anim : "");
+  anim = "";
+  grid.innerHTML = list.slice(page*perPage, page*perPage+perPage)
+    .map(p=>{const c=p[lang]; return `
+    <article class="project">
+      <div class="art ${p.bg}">${SVG[p.art]}</div>
+      <div class="body">
+        ${p.prod?`<span class="badge">${t.inProd}</span>`:""}
+        <span class="kind">${c.kind}</span>
+        <h3>${c.title}</h3>
+        <p>${c.what}</p>
+        <p class="why">${c.why}</p>
+        <div class="tags">${p.tags.map(x=>`<span class="tag">${x}</span>`).join("")}</div>
+      </div>
+    </article>`}).join("");
+}
+
+document.addEventListener("click", e=>{
+  const b = e.target.closest("button"); if(!b) return;
+  if(b.dataset.lang){ lang=b.dataset.lang; try{localStorage.setItem("lang",lang)}catch(_){} render(); }
+  if(b.dataset.p){ page+=Number(b.dataset.p); anim = b.dataset.p==="1"?"next":"prev"; render(); }
+  if(b.dataset.pg){ const n=Number(b.dataset.pg); anim = n>page?"next":"prev"; page=n; render(); }
+  if(b.dataset.f){ filter=b.dataset.f; page=0; history.replaceState(null,"",filter==="all"?location.pathname+location.search:"#"+filter); render(); }
+});
+/* Deslizar con el dedo en el móvil */
+let tx = null;
+const gridEl = document.getElementById("projects");
+gridEl.addEventListener("touchstart", e=>{ tx = e.touches[0].clientX; }, {passive:true});
+gridEl.addEventListener("touchend", e=>{
+  if(tx===null) return; const dx = e.changedTouches[0].clientX - tx; tx = null;
+  if(Math.abs(dx) < 50) return;
+  const btn = document.querySelector(dx<0?'[data-p="1"]':'[data-p="-1"]');
+  if(!btn.disabled) btn.click();
+});
+/* Si cambia el ancho de la pantalla, recalcula cuántos caben */
+let lastCols = 0;
+addEventListener("resize", ()=>{
+  const c = getComputedStyle(gridEl).gridTemplateColumns.split(" ").length;
+  if(c !== lastCols){ lastCols = c; render(); }
+});
+render();
+lastCols = getComputedStyle(gridEl).gridTemplateColumns.split(" ").length;
+if(filter!=="all") document.getElementById("proyectos").scrollIntoView();
+</script>
+</body>
+</html>
